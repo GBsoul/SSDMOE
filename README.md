@@ -1,4 +1,6 @@
-# ssdmoe — run MoE models bigger than RAM, streamed from SSD (Apple Silicon)
+<p align="center"><img src="assets/logo.png" width="220" alt="SSDMOE"></p>
+
+# SSDMOE — run MoE models bigger than RAM, streamed from SSD (Apple Silicon)
 
 A from-scratch C engine (no llama.cpp code) that keeps the dense weights in a read-only mmap and streams
 MoE experts from the SSD into a fixed-size LRU cache, with next-layer expert prefetch overlapping compute.
