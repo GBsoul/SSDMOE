@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 
-[ "$(uname -m)" = "arm64" ] || { echo "⛔ ต้องเป็น Mac ชิป Apple Silicon (M1/M2/M3/M4) เท่านั้น"; exit 1; }
+[ "$(uname -m)" = "arm64" ] || { echo "⛔ ต้องเป็น Mac ชิป Apple Silicon (M1 ขึ้นไป) เท่านั้น"; exit 1; }
 if ! xcode-select -p >/dev/null 2>&1; then
   echo "⚠️  ยังไม่มี Xcode Command Line Tools → กำลังเปิดหน้าติดตั้ง กด Install แล้วรัน ./install.sh ใหม่"
   xcode-select --install || true; exit 1
@@ -27,6 +27,9 @@ else
   read -r -p "ดาวน์โหลดเลยไหม? [y/N] " a
   if [ "$a" = "y" ] || [ "$a" = "Y" ]; then
     curl -L --fail -C - --retry 5 -o "models/$F.part" "$URL" && mv "models/$F.part" "models/$F"
+    if [ "$RAM" -ge 16 ] && [ ! -e "models/$F.opts" ]; then   # measured faster on a 16 GB M2 Pro; remove "--drop-rank 6" for exact output
+      printf '%s\n' "# SSDMOE recommended settings" --drop-rank 6 --evict lfu --no-prefetch > "models/$F.opts"
+    fi
     echo "✅ โหลดเสร็จ: models/$F"
   else
     echo "ข้ามการโหลด — วางไฟล์ .gguf เองในโฟลเดอร์ models/ ได้"
