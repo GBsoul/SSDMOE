@@ -5,5 +5,5 @@ cd "$(dirname "$0")"
 M="${1:-$(ls models/*.gguf 2>/dev/null | head -1)}"
 [ -n "$M" ] || { echo "ไม่มีโมเดลในโฟลเดอร์ models/ → รัน ./install.sh หรือวางไฟล์ .gguf เอง"; exit 1; }
 echo "▶️  โมเดล: $M  (ปิด Chrome/แอปหนัก ๆ ก่อนจะเร็วกว่า · กด Ctrl+C เพื่อหยุด)"
-( sleep 8; open http://127.0.0.1:8765 ) &
+( sleep 8; open http://127.0.0.1:8767 ) &
 cd ssdmoe && exec python3 -I viz/server.py "../$M" -- --ctx 8192

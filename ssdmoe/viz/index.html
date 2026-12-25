@@ -85,13 +85,115 @@ canvas.spark{width:100%;height:4.2vh;display:block}
 .sl{color:var(--mut);font-size:.8em}
 .warn{color:var(--late);font-size:.85em}
 .mut{color:var(--mut)}
+
+/* ---- chat-first layout (2026-11-29): chat column is the page, machine panel sits on the right and can be hidden ---- */
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,41vw);grid-template-rows:minmax(0,1fr);gap:0;padding:0}
+.app.notech{grid-template-columns:minmax(0,1fr)}.app.notech .tech{display:none}
+.chatcol{--bg:#f7f5f0;--panel:#fff;--line:#e3dfd5;--fg:#22252b;--mut:#6c717c;--dim:#9a9fa9;--a2:#2f7d6b;
+  display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--bg);color:var(--fg);font-size:16px;line-height:1.5;padding:12px 22px 14px}
+.chatcol .top{align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.chatcol .msel{font-size:1.3em;color:var(--fg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%232f7d6b' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+.chatcol .msel:hover,.chatcol .msel:focus{border-color:var(--line)}
+.chatcol .tnote{font-size:.85em}
+.chatcol .chip{font-size:.85em;background:#eeece6;color:#666;border-color:#dcd8cd}
+.chatcol .chip.ok{background:#e2f4e9;color:#1c7a45;border-color:#b3dfc4}.chatcol .chip.load{background:#fff2d2;color:#8a6410;border-color:#ecd28f}
+.chatcol .chip.busy{background:#e4ecff;color:#2c4fa8;border-color:#b9caf5}.chatcol .chip.bad{background:#fde5e1;color:#b3362a;border-color:#f1b9b1}
+.chatcol button{border-radius:10px;font-size:.9em;padding:.45em .9em}
+.chatcol button.g{background:#fff;color:var(--fg);border:1px solid var(--line);font-weight:600}.chatcol button.g:hover{border-color:#bbb}
+.chatcol button.tog{background:#fff;color:var(--mut);border:1px solid var(--line)}.chatcol button.tog.on{background:#e3f1ed;color:var(--a2);border-color:var(--a2)}
+.chatcol button.stop{background:#c0392b;color:#fff}
+#out{flex:1;min-height:0;overflow:auto;white-space:normal;font-size:1.05em;margin:0 auto;width:100%;max-width:900px;padding:18px 6px 10px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.msg{display:flex;flex-direction:column;align-items:flex-start}.msg.user{align-items:flex-end}
+.bub{max-width:90%;padding:.7em 1.05em;border-radius:18px;white-space:pre-wrap;line-height:1.65;word-break:break-word}
+.user .bub{background:var(--a2);color:#fff;border-bottom-right-radius:6px}
+.bot .bub{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;box-shadow:0 1px 3px #00000010;min-width:3em}
+.bot .bub:empty::after{content:"กำลังคิด…";color:var(--dim)}
+.bub pre{background:#f3f1eb;border:1px solid var(--line);border-radius:8px;padding:.6em .8em;overflow:auto;font-size:.9em;margin:.4em 0;white-space:pre}
+.bub code{background:#f0ede6;border-radius:4px;padding:.05em .3em;font-size:.92em}.bub pre code{background:none;padding:0}
+.bub .h{font-weight:700;margin:.5em 0 .2em}.bub .h1,.bub .h2{font-size:1.12em}.bub .h3,.bub .h4,.bub .h5,.bub .h6{font-size:1.04em}
+.bub .ans{white-space:normal}.bub .ans>:first-child{margin-top:0}.bub .p{margin:.35em 0}.bub .li{display:flex;gap:.5em;margin:.12em 0}.bub .li .bl{flex:none;min-width:1.1em;color:var(--dim);text-align:right}
+.bub .bq{border-left:3px solid var(--line);padding-left:.7em;color:var(--dim);margin:.3em 0}.bub hr{border:0;border-top:1px solid var(--line);margin:.6em 0}
+.bub table{border-collapse:collapse;margin:.4em 0;font-size:.95em;display:block;overflow-x:auto;max-width:100%}.bub th,.bub td{border:1px solid var(--line);padding:.25em .6em;text-align:left;vertical-align:top}.bub th{background:#f3f1eb}
+#out .th{display:block;color:var(--dim);font-size:.85em;margin-bottom:.6em;border-left:3px solid var(--line);padding-left:.7em}
+.meta{font-size:.76em;color:var(--mut);margin:.35em .7em 0}
+#out .phase{align-self:center;font-weight:500;font-size:.8em;color:var(--mut);background:#ece9e1;border-radius:999px;padding:.15em .9em}
+#welcome{margin:auto;text-align:center;max-width:640px;padding:2vh 0}
+#welcome .hi{font-size:2em;font-weight:800}#welcome .hi2{color:var(--mut);margin:.4em 0 1.3em}
+.sugs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chatcol button.sug{background:#fff;border:1px solid var(--line);color:var(--fg);font-weight:500;border-radius:14px;padding:.6em 1em;font-size:.95em;text-align:left}
+.chatcol button.sug:hover{border-color:var(--a2);color:var(--a2)}
+.composer{width:100%;max-width:900px;margin:0 auto}
+.phline{min-height:1.5em;font-size:.82em;color:var(--mut);padding:0 .9em .25em}
+.ask{display:flex;gap:10px;align-items:flex-end;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:8px 8px 8px 18px;box-shadow:0 6px 22px #0000000f}
+.ask:focus-within{border-color:var(--a2);box-shadow:0 6px 22px #2f7d6b22}
+.ask textarea{border:0;background:transparent;outline:none;color:var(--fg);font-size:1.12em;line-height:1.5;padding:.5em 0;max-height:32vh;border-radius:0}
+.ask textarea::placeholder{color:var(--dim)}
+.chatcol #go{background:var(--a2);color:#fff;border-radius:18px;padding:.65em 1.3em;font-size:1em;font-weight:700;white-space:nowrap}
+.chatcol #stopbtn{border-radius:18px;padding:.65em 1.2em;font-size:1em;white-space:nowrap}
+.chatcol .opts{gap:10px 14px;margin-top:10px;font-size:.82em;color:var(--mut);padding:0 .4em}
+.chatcol .opts input[type=number]{background:#fff;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:2px 5px}
+.tech{background:var(--bg);color:var(--fg);font-size:clamp(11px,.74vw,14px);min-height:0;min-width:0;overflow:hidden;border-left:1px solid #000}
+#techin{display:flex;flex-direction:column;gap:8px;padding:10px 14px 12px;min-width:0}
+#techclose{display:none;margin-left:auto;padding:2px 12px}
+.tech .ylabs{overflow:hidden}
+.techhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.techhead b{font-size:1.25em}.techhead .sub{font-size:.95em;color:var(--mut);opacity:1}
+.tech .tiers{grid-template-columns:10.5em minmax(0,1fr) 10.5em;gap:4px 10px}.tech .tname{display:flex;gap:.45em;align-items:baseline;white-space:nowrap;overflow:hidden}.tech .tname b{font-size:1.2em;display:inline}.tech .tname span{overflow:hidden;text-overflow:ellipsis}.tech .bar{height:24px}
+.tech .maphead{gap:8px 14px}.tech .maphead h2{font-size:1.1em}.tech .lg{gap:4px 12px;font-size:.9em}
+.tech .mapwrap{flex:1 0 150px;min-height:150px;grid-template-columns:2.6em minmax(0,1fr)}
+.tech .bottom{grid-template-columns:1fr 1fr;gap:8px;flex:none}.tech .bottom .card{padding:8px 10px}.tech .bottom .card:last-child{grid-column:1/-1}
+.app{height:100vh;height:100dvh}
+@media(max-width:980px){
+  .app,.app.notech{grid-template-columns:minmax(0,1fr)}
+  .tech{position:fixed;inset:0;z-index:40;border-left:0;font-size:12px}
+  #techclose{display:inline-block}
+  .chatcol{padding:8px 10px 10px;font-size:15px}
+  .chatcol .top{gap:6px;padding-bottom:8px}
+  .chatcol .msel{font-size:1.05em;max-width:100%}.chatcol .tnote{display:none}
+  .chatcol .status{margin-left:0!important;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .chatcol button.hb{margin-left:0}
+  #out{padding:12px 2px 8px;gap:10px}.bub{max-width:96%;padding:.6em .9em}
+  #welcome .hi{font-size:1.6em}.chatcol button.sug{width:100%}
+  .ask{padding:6px 6px 6px 14px;border-radius:20px;gap:6px}.ask textarea{font-size:16px}
+  .chatcol #go,.chatcol #stopbtn{padding:.6em 1em}
+  .chatcol .opts{font-size:.78em;gap:6px 10px;margin-top:8px}
+}
+#mempanel{position:fixed;right:14px;bottom:70px;z-index:50;width:min(430px,94vw);max-height:70vh;overflow:auto;background:#fff;color:#222;border:1px solid #cfcabd;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:12px 14px;font-size:.92em;display:flex;flex-direction:column;gap:6px}
+#mempanel .mh{display:flex;justify-content:space-between;align-items:center}#mempanel label{display:flex;gap:.45em;align-items:center}
+#mempanel .mrow{display:flex;gap:6px;align-items:center}#mempanel input:not([type]){flex:1;padding:5px 8px;border:1px solid #cfcabd;border-radius:8px;font:inherit}
+#mempanel .ms{color:#77736a;font-size:.88em;line-height:1.3}#m_list{display:flex;flex-direction:column;gap:3px}
+#m_list div{display:flex;gap:6px;align-items:flex-start;background:#f4f1ea;border-radius:8px;padding:4px 8px}#m_list span{flex:1}#m_list i{color:#99948a;font-style:normal;font-size:.8em;white-space:nowrap}
+#m_list button{border:0;background:none;cursor:pointer;color:#b44;font-size:1em;padding:0 2px}
 </style>
 </head>
-<body><div class="app">
-<div class="top"><h1 id="mtitle" style="display:flex;align-items:baseline;gap:.25em;font-size:1em"><select class="msel" id="msel" title="เลือกโมเดล"><option>กำลังโหลด…</option></select><span class="hsuf">บนเครื่องเดียว</span><span class="tnote" id="tnote"></span></h1><span class="sub">โมเดล <b id="fileGB">22</b> GB · Mac mini M2 Pro แรม 16 GB · SSD Thunderbolt 2 TB</span>
-<span class="status" id="status" style="margin-left:auto"><span class="chip" id="chip"><i></i><span id="chiptx">กำลังเชื่อมต่อ…</span></span><button class="g hb" id="loadbtn" title="โหลดโมเดลที่เลือกในเมนู" style="display:none">▶ โหลด</button><button class="g hb" id="ejectbtn" title="ปลดโมเดลออกจากแรม (หน้านี้ยังเปิดอยู่ กด ▶ โหลด เพื่อใช้ใหม่)">⏏ ปลดโมเดล</button></span></div>
-<div id="swbox"><h4 id="swtitle"></h4><div id="swsteps"></div><div class="tm" id="swtm"></div><button class="g cancel" id="swcancel">✕ ยกเลิกการโหลด</button></div>
-
+<body><div id="swbox"><h4 id="swtitle"></h4><div id="swsteps"></div><div class="tm" id="swtm"></div><button class="g cancel" id="swcancel">✕ ยกเลิกการโหลด</button></div>
+<div id="mempanel" style="display:none"><div class="mh"><b>🧠 ความจำ</b><button class="g" id="memclose">✕ ปิด</button></div>
+<label><input type="checkbox" id="m_sum"> ย่อบทสนทนาเก่าเป็นสรุปเมื่อ context ใกล้เต็ม (ไม่ลืม)</label>
+<label><input type="checkbox" id="m_use"> ใช้สมุดจดความจำตอนตอบ</label>
+<label><input type="checkbox" id="m_auto"> ให้โมเดลจดข้อเท็จจริงเองตอนย่อ</label>
+<label><input type="checkbox" id="m_fix"> แปลคำภาษาอื่นที่หลุดในคำตอบไทยให้เป็นไทย</label>
+<div class="ms" id="m_sumtx"></div>
+<div class="mrow"><input id="m_new" placeholder="พิมพ์สิ่งที่อยากให้จำ เช่น ผมชื่อต้น"><button class="g" id="m_add">＋ จด</button></div>
+<div id="m_list"></div>
+<div class="mrow"><button class="g" id="m_ext" title="ให้โมเดลสรุปแชทนี้และจดข้อเท็จจริงลงสมุดตอนนี้เลย">📝 จดจากแชทนี้</button><span class="ms">พิมพ์ในแชทว่า “จำไว้ว่า …” ก็จดให้เหมือนกัน</span></div></div>
+<div class="app" id="app">
+<div class="chatcol">
+<div class="top"><h1 id="mtitle" style="display:flex;align-items:baseline;gap:.25em;font-size:1em"><select class="msel" id="msel" title="เลือกโมเดล"><option>กำลังโหลด…</option></select><span class="tnote" id="tnote"></span></h1>
+<span class="status" id="status" style="margin-left:auto"><span class="chip" id="chip"><i></i><span id="chiptx">กำลังเชื่อมต่อ…</span></span><button class="g hb" id="techbtn" title="แสดงหรือซ่อนแผงการทำงานของเครื่อง">📊 แผงเครื่อง</button><button class="g hb" id="loadbtn" title="โหลดโมเดลที่เลือกในเมนู" style="display:none">▶ โหลด</button><button class="g hb" id="ejectbtn" title="ปลดโมเดลออกจากแรม (หน้านี้ยังเปิดอยู่ กด ▶ โหลด เพื่อใช้ใหม่)">⏏ ปลดโมเดล</button></span></div>
+<div id="out"><div id="welcome"><div class="hi">สวัสดีครับ 👋</div><div class="hi2">ถามได้ทุกเรื่อง โมเดลรันอยู่บนเครื่องนี้ทั้งหมด ไม่มีข้อมูลถูกส่งออกไปไหน</div>
+<div class="sugs"><button class="sug">กาแฟดีแคฟมีคาเฟอีนไหม ตอบสั้นๆ</button><button class="sug">ช่วยวางแผนเที่ยวเชียงใหม่ 3 วัน 2 คืน</button><button class="sug">อธิบายว่าทำไมท้องฟ้าถึงเป็นสีฟ้า แบบเข้าใจง่าย</button><button class="sug">เขียนอีเมลขอเลื่อนนัดประชุมแบบสุภาพ</button></div></div></div>
+<div class="composer">
+  <div class="phline"><span id="ph"></span></div>
+  <div id="imgs" style="display:none;gap:8px;flex-wrap:wrap;padding:0 6px 6px"></div>
+  <div class="ask"><input type="file" id="imgfile" accept="image/*" multiple hidden><button id="imgbtn" type="button" title="แนบภาพให้โมเดลดู (Qwen4) · วางภาพจากคลิปบอร์ดได้ · สูงสุด 4 ภาพ" style="background:transparent;border:0;font-size:1.3em;cursor:pointer;padding:0 4px;align-self:center">📎</button><textarea id="q" rows="1" placeholder="พิมพ์คำถามที่นี่…" title="Enter = ส่ง · Shift+Enter = ขึ้นบรรทัดใหม่"></textarea>
+    <button id="go" title="ส่งคำถาม">ส่ง ➤</button><button class="stop" id="stopbtn" style="display:none" title="หยุดตอบ (เก็บคำตอบที่ได้แล้วไว้)">⏹ หยุด</button></div>
+  <div class="opts"><input type="checkbox" id="think" hidden><button class="tog" id="thinkbtn" title="กดเพื่อสลับ · แนะนำเปิดสำหรับโค้ด/คำนวณ">🧠 คิด: ปิด</button><input type="checkbox" id="pair" hidden><button class="tog" id="pairbtn" title="ให้ Qwen4-TH และ Gemma ตอบโจทย์เดียวกัน รันโค้ดเทียบกัน แล้วเลือกคำตอบที่ถูก · ช้าลงหลายเท่า เหมาะกับโค้ดและโจทย์คำนวณที่ต้องการความแม่น">👥 คู่ตรวจ: ปิด</button>
+    <label title="อ่านคำถามล่วงหน้าระหว่างที่คุณพิมพ์ เพื่อให้เริ่มตอบเร็วขึ้น"><input type="checkbox" id="ta" checked> อ่านล่วงหน้า</label>
+    <label title="0 = ตอบจนจบ ถ้า context เต็มจะเปิดบริบทใหม่แล้วเขียนต่อเอง">สูงสุด <input type="number" id="n" value="0" min="0" max="16000"> token (0=จนจบ)</label>
+    <span style="flex:1"></span><button class="g" id="membtn" title="สมุดจดความจำ: สิ่งที่โมเดลจำข้ามแชท และสรุปบทสนทนาเมื่อ context เต็ม">🧠 ความจำ</button><button class="g" id="reset" title="ล้างบทสนทนาและเริ่มใหม่">🗑 เริ่มแชทใหม่</button></div>
+</div>
+</div>
+<aside class="tech" id="tech"><div id="techin">
+<div class="techhead"><b>การทำงานของเครื่อง</b><span class="sub">โมเดล <b id="fileGB">22</b> GB · Mac mini M2 Pro แรม 16 GB · SSD Thunderbolt 2 TB</span><button class="g" id="techclose">✕ ปิด</button></div>
 <div class="tiers">
   <div class="tname"><b>SSD</b><span>2 TB Thunderbolt</span></div>
   <div class="bar"><div class="seg" style="flex:1;background:#2f333c">โมเดลทั้งก้อน · expert ทั้งหมด <span id="nexp" style="margin:0 .35em">10,240</span> ตัวอยู่ที่นี่</div></div>
@@ -124,16 +226,7 @@ canvas.spark{width:100%;height:4.2vh;display:block}
 
 <div class="mapwrap"><div class="ylabs" id="ylabs"></div><div id="gridbox"><canvas id="grid"></canvas></div>
 <div class="xlab"><span>expert 1</span><span>แต่ละคอลัมน์ = expert หนึ่งตัว · แต่ละแถว = หนึ่งชั้น</span><span id="xmax">expert 256</span></div></div>
-
 <div class="bottom">
-  <div class="card">
-    <div class="ask"><textarea id="q" rows="2" placeholder="พิมพ์หรือวางข้อความ… (Enter = ส่ง, Shift+Enter = ขึ้นบรรทัด)">กาแฟดีแคฟมีคาเฟอีนไหม ตอบสั้นๆ</textarea>
-      <button class="tog" id="thinkbtn" title="กดเพื่อสลับ · แนะนำเปิดสำหรับโค้ด/คำนวณ">🧠 คิด: ปิด</button><button id="go">ถาม</button><button class="stop" id="stopbtn" style="display:none" title="หยุดตอบ (เก็บคำตอบที่ได้แล้วไว้)">⏹ หยุด</button><button class="g" id="reset">ล้าง</button></div>
-    <div class="opts"><input type="checkbox" id="think" hidden><label><input type="checkbox" id="ta" checked> อ่านล่วงหน้าระหว่างพิมพ์</label>
-      <label title="0 = ตอบจนจบ ถ้า context เต็มจะเปิดบริบทใหม่แล้วเขียนต่อเอง">สูงสุด <input type="number" id="n" value="0" min="0" max="16000"> token (0=จนจบ)</label>
-      <span id="ph"></span></div>
-    <div id="out"></div>
-  </div>
   <div class="card">
     <h3>คำนี้</h3>
     <div class="word" id="word">–</div>
@@ -161,6 +254,7 @@ canvas.spark{width:100%;height:4.2vh;display:block}
     </div>
   </div>
 </div>
+</div></aside>
 </div>
 
 <script>
@@ -271,24 +365,82 @@ let busy=false, thinkSpan=null, ansSpan=null;
 function setBusy(b){busy=b;$('go').disabled=b;$('reset').disabled=b;$('stopbtn').style.display=(b&&!switching&&hasModel)?'':'none';$('go').style.display=$('stopbtn').style.display?'':'none';}
 let hasModel=false;
 function modelUI(on){hasModel=on;$('ejectbtn').style.display=on?'':'none';$('loadbtn').style.display=on?'none':'';if(!on){$('stopbtn').style.display='none';$('go').style.display='';}}
-function onTok(ev){ if(ev.think){ if(!thinkSpan){thinkSpan=document.createElement('span');thinkSpan.className='th';thinkSpan.textContent='[กำลังคิด] ';$('out').appendChild(thinkSpan);} thinkSpan.textContent+=ev.s; }
-  else { if(ev.end_think){ansSpan=null;} if(!ansSpan){ansSpan=document.createElement('span');if(thinkSpan)ansSpan.textContent='\n\n';$('out').appendChild(ansSpan);} ansSpan.textContent+=ev.s; $('word').textContent=JSON.stringify(ev.s).slice(1,-1)||'␣'; }
+let botDiv=null; const WELCOME=$('welcome').cloneNode(true);
+function clearChat(){$('out').innerHTML='';$('out').appendChild(WELCOME.cloneNode(true));botDiv=null;}
+function bub(){ if(!botDiv){const w=$('welcome');if(w)w.remove();botDiv=document.createElement('div');botDiv.className='msg bot';const b=document.createElement('div');b.className='bub';botDiv.appendChild(b);$('out').appendChild(botDiv);} return botDiv.firstChild; }
+function md(t){ // safe Markdown -> HTML, like a chat app: headings, bold/italic/strike, lists, tables, quotes, rules, code. Everything is escaped first.
+  const E=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const tex=x=>x.replace(/\$\$?([^$\n]+)\$\$?/g,(m,a)=>/\\|[=×^_]/.test(a)?a:m).replace(/\\(?:d|t)?frac\{([^{}]+)\}\{([^{}]+)\}/g,'$1/$2').replace(/\\(?:text|mathrm|mathbf|boxed)\{([^{}]*)\}/g,'$1')
+    .replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\\cdot/g,'·').replace(/\\approx/g,'≈').replace(/\\leq?\b/g,'≤').replace(/\\geq?\b/g,'≥').replace(/\\neq?\b/g,'≠').replace(/\\(?:right|left)?arrow|\\to\b/g,'→').replace(/\\[()\[\],;! ]/g,' ').replace(/\\%/g,'%');
+  const inl=x=>{const keep=[];x=E(tex(x)).replace(/`([^`\n]+)`/g,(m,a)=>{keep.push('<code>'+a+'</code>');return '\u0001'+(keep.length-1)+'\u0001';});
+    x=x.replace(/!?\[([^\]\n]+)\]\(([^)\s]+)\)/g,'$1').replace(/\*\*\*([^*\n]+)\*\*\*/g,'<b><i>$1</i></b>').replace(/\*\*([^*\n]+?)\*\*/g,'<b>$1</b>').replace(/__([^_\n]+?)__/g,'<b>$1</b>')
+      .replace(/~~([^~\n]+?)~~/g,'<s>$1</s>').replace(/(^|[\s(（])\*([^*\s][^*\n]*?)\*(?=$|[\s.,;:!?)）])/g,'$1<i>$2</i>').replace(/(^|[\s(])_([^_\s][^_\n]*?)_(?=$|[\s.,;:!?)])/g,'$1<i>$2</i>')
+      .replace(/\*\*+|~~+/g,'');   // markers still open (answer being typed) or unpaired are not shown
+    return x.replace(/\u0001(\d+)\u0001/g,(m,i)=>keep[+i]);};
+  const cells=l=>l.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim());
+  const block=seg=>{const L=seg.split('\n'),o=[];let para=[];const flush=()=>{if(para.length){o.push('<div class="p">'+para.join('<br>')+'</div>');para=[];}};
+    for(let i=0;i<L.length;i++){const l=L[i];let m;
+      if(!l.trim()){flush();continue;}
+      if((m=l.match(/^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/))){flush();o.push('<div class="h h'+m[1].length+'">'+inl(m[2])+'</div>');continue;}
+      if(/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(l)){flush();o.push('<hr>');continue;}
+      if(/^\s*\|.*\|\s*$/.test(l)&&i+1<L.length&&/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(L[i+1])){flush();const hd=cells(l);let h='<table><tr>'+hd.map(c=>'<th>'+inl(c)+'</th>').join('')+'</tr>';i+=2;
+        for(;i<L.length&&/^\s*\|.*\|?\s*$/.test(L[i])&&L[i].includes('|');i++)h+='<tr>'+cells(L[i]).map(c=>'<td>'+inl(c)+'</td>').join('')+'</tr>';i--;o.push(h+'</table>');continue;}
+      if((m=l.match(/^(\s*)(?:([-*+•])|(\d{1,3})[.)])\s+(.*)$/))){flush();const lv=Math.min(4,Math.floor(m[1].replace(/\t/g,'  ').length/2));
+        o.push('<div class="li" style="margin-left:'+(lv*1.3)+'em"><span class="bl">'+(m[3]?m[3]+'.':'•')+'</span><span>'+inl(m[4].replace(/^\[( |x|X)\]\s*/,(a,c)=>c===' '?'☐ ':'☑ '))+'</span></div>');continue;}
+      if((m=l.match(/^\s{0,3}&gt;|^\s{0,3}>\s?(.*)$/))){flush();o.push('<div class="bq">'+inl(m[1]||'')+'</div>');continue;}
+      if(/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(l))continue;   // a table rule without its header (still typing)
+      para.push(inl(l));}
+    flush();return o.join('');};
+  return t.split(/```/).map((seg,i)=>{ if(i%2){const nl=seg.indexOf('\n');return '<pre><code>'+E(nl>=0&&/^[\w+#.-]*$/.test(seg.slice(0,nl))?seg.slice(nl+1):seg).replace(/\n$/,'')+'</code></pre>';} return block(seg); }).join(''); }
+let curAid=null,doneAid=null;   // 12-25: the page process restarted / this tab opened in the middle of an answer: show the whole answer so far, then go on
+function onResume(ev){ if(ev.state==='done'&&(ev.id===doneAid||(ev.id!==curAid&&!botDiv)))return;
+  if(!(botDiv&&ev.id===curAid)){const w=$('welcome');if(w)w.remove();const d=document.createElement('div');d.className='msg user';const ub=document.createElement('div');ub.className='bub';ub.textContent=ev.q;d.appendChild(ub);$('out').appendChild(d);botDiv=null;thinkSpan=null;ansSpan=null;curAid=ev.id;bub();}
+  if(ev.text){if(!ansSpan){ansSpan=document.createElement('div');ansSpan.className='ans';bub().appendChild(ansSpan);}ansSpan._raw=ev.text;mdDraw(true);}
+  if(ev.state==='done'){doneAid=ev.id;onPhase(ev.done||{p:'done',end:'eos'});}else setBusy(true);}
+let mdT=null; function mdDraw(now){ if(!ansSpan)return; const go=()=>{mdT=null;if(ansSpan)ansSpan.innerHTML=md(ansSpan._raw||'');$('out').scrollTop=1e9;}; if(now){clearTimeout(mdT);go();} else if(!mdT)mdT=setTimeout(go,90); }
+function onTok(ev){ if(ev.think){ if(!thinkSpan){thinkSpan=document.createElement('span');thinkSpan.className='th';thinkSpan.textContent='[กำลังคิด] ';bub().appendChild(thinkSpan);} thinkSpan.textContent+=ev.s; }
+  else { if(ev.end_think){ansSpan=null;} if(!ansSpan){ansSpan=document.createElement('div');ansSpan.className='ans';ansSpan._raw='';bub().appendChild(ansSpan);} ansSpan._raw+=ev.s; mdDraw(false); $('word').textContent=JSON.stringify(ev.s).slice(1,-1)||'␣'; }
   if(ev.think&&ev.s)$('word').textContent=ev.s; $('out').scrollTop=1e9;}
 function onPhase(ev){
   if(!switching){ if(ev.p==='prefill'||ev.p==='gen')chip('busy',ev.p==='gen'?'กำลังตอบ…':'กำลังอ่านคำถาม…'); else chip('ok','พร้อม · '+document.title);}
-  if(ev.p==='prefill'){setBusy(true);$('ph').textContent=`อ่าน prompt ${ev.n} token…`+(ev.reused?` (อ่านล่วงหน้าไว้แล้ว ${ev.reused})`:'');}
-  else if(ev.p==='note'){$('ph').textContent=ev.msg;if(ev.mid)return;const d=document.createElement('div');d.className='phase';d.textContent='↻ '+ev.msg;$('out').appendChild(d);}
+  if(ev.p==='prefill'){setBusy(true);if(!ev.cont){botDiv=null;thinkSpan=null;ansSpan=null;bub();$('out').scrollTop=1e9;}$('ph').textContent=`อ่าน prompt ${ev.n} token…`+(ev.reused?` (อ่านล่วงหน้าไว้แล้ว ${ev.reused})`:'');}
+  else if(ev.p==='note'){if(ev.msg&&ev.msg.startsWith('คู่ตรวจ · '))pairRun=true;$('ph').textContent=ev.msg;if(ev.mid)return;const d=document.createElement('div');d.className='phase';d.textContent='↻ '+ev.msg;$('out').appendChild(d);}
   else if(ev.p==='gen'){$('ph').textContent=`กำลังตอบ (กด Enter แล้วอ่านต่ออีก ${fmt(ev.prefill_s,1)} วิ`+(ev.reused?`, อ่านล่วงหน้าไว้แล้ว ${ev.reused} token)`:')');}
-  else {setBusy(false);$('ph').textContent=ev.p==='done'?({eos:'ตอบจบ',length:'ถึงเพดาน token',ctx_full:'context เต็ม',user_stop:'หยุดตามที่กด ⏹ (ถามต่อได้)'}[ev.end]||ev.end)+(ev.tokens?` · ${fmt(ev.tokens)} token`+(ev.tps?` · ${fmt(ev.tps,1)} tok/s`:'')+(ev.shifts?` · ต่อบริบทใหม่ ${ev.shifts} ครั้ง`:''):''):'หยุด: '+(ev.msg||''); if(ev.p==='done'&&ev.tokens>=100)loadModels();}
+  else {setBusy(false);$('ph').textContent=ev.p==='done'?({eos:'ตอบจบ',length:'ถึงเพดาน token',ctx_full:'context เต็ม',loop:'โมเดลเริ่มเขียนวนซ้ำ จึงหยุดไว้',user_stop:'หยุดตามที่กด ⏹ (ถามต่อได้)'}[ev.end]||ev.end)+(ev.tokens?` · ${fmt(ev.tokens)} token`+(ev.tps?` · ${fmt(ev.tps,1)} tok/s`:'')+(ev.shifts?` · ต่อบริบทใหม่ ${ev.shifts} ครั้ง`:''):''):'หยุด: '+(ev.msg||'เครื่องแรมตึง ตัวกันแรมสั่งหยุดไว้ก่อน ลองถามใหม่อีกครั้ง'); if(ev.p==='done'&&ev.tokens>=100)loadModels();
+    doneAid=curAid; if(botDiv){ if(ansSpan)mdDraw(true); if(!botDiv.firstChild.textContent)botDiv.firstChild.textContent='(ยังไม่ได้คำตอบ)'; const m=document.createElement('div');m.className='meta';m.textContent=$('ph').textContent;botDiv.appendChild(m);botDiv=null;$('out').scrollTop=1e9; } }
 }
-$('go').onclick=async()=>{const q=$('q').value.trim();if(!q||busy)return;
-  const d=document.createElement('div');d.className='phase';d.textContent='> '+q;$('out').appendChild(d);thinkSpan=null;ansSpan=null;hist.fill(0);
-  clearTimeout(dt);const r=await fetch('/ask',{method:'POST',body:JSON.stringify({q,think:$('think').checked,n:+$('n').value})});if(!r.ok)$('ph').textContent='ยังไม่ว่าง';else $('q').value='';};
+let imgList=[];   // data: URLs waiting to be sent with the next question (2026-12-09)
+function drawImgs(){const b=$('imgs');b.innerHTML='';b.style.display=imgList.length?'flex':'none';imgList.forEach((u,i)=>{const w=document.createElement('div');w.style.cssText='position:relative';const im=document.createElement('img');im.src=u;im.style.cssText='height:64px;border-radius:8px;border:1px solid #8884;display:block';const x=document.createElement('button');x.textContent='×';x.title='เอาภาพนี้ออก';x.style.cssText='position:absolute;top:-6px;right:-6px;border:0;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0;background:#333;color:#fff;cursor:pointer';x.onclick=()=>{imgList.splice(i,1);drawImgs();};w.appendChild(im);w.appendChild(x);b.appendChild(w);});}
+function addImg(file){if(!file||!file.type.startsWith('image/')||imgList.length>=4)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1536,k=Math.min(1,m/Math.max(im.width,im.height));   // long side at most 1536 px: more is not used by the model
+    const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);if(imgList.length<4){imgList.push(c.toDataURL('image/jpeg',.92));drawImgs();}};im.src=r.result;};r.readAsDataURL(file);}
+$('imgbtn').onclick=()=>$('imgfile').click();
+$('imgfile').onchange=e=>{[...e.target.files].forEach(addImg);e.target.value='';};
+$('q').addEventListener('paste',e=>{const fs=[...(e.clipboardData||{}).items||[]].filter(i=>i.kind==='file'&&i.type.startsWith('image/'));if(fs.length){e.preventDefault();fs.forEach(i=>addImg(i.getAsFile()));}});
+$('go').onclick=async()=>{let q=$('q').value.trim();const images=imgList.slice();if(!q&&images.length)q='อธิบายภาพนี้';if(!q||busy)return;
+  {const w=$('welcome');if(w)w.remove();} const d=document.createElement('div');d.className='msg user';const ub=document.createElement('div');ub.className='bub';ub.textContent=q;images.forEach(u=>{const im=document.createElement('img');im.src=u;im.style.cssText='display:block;max-height:160px;max-width:100%;border-radius:8px;margin-bottom:6px';ub.prepend(im);});d.appendChild(ub);$('out').appendChild(d);$('out').scrollTop=1e9;thinkSpan=null;ansSpan=null;botDiv=null;hist.fill(0);
+  clearTimeout(dt);const r=await fetch('/ask',{method:'POST',body:JSON.stringify({q,think:$('think').checked,pair:$('pair').checked&&!images.length,n:+$('n').value,images})});if(!r.ok)$('ph').textContent='ยังไม่ว่าง';else{r.json().then(j=>{curAid=j.id||null}).catch(()=>{});$('q').value='';imgList=[];drawImgs();growQ();}};
+function growQ(){const t=$('q');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,innerHeight*.32)+'px';}
+$('q').addEventListener('input',growQ);
+$('out').addEventListener('click',e=>{const b=e.target.closest('.sug');if(b){$('q').value=b.textContent;growQ();$('q').focus();}});
+const SMALL=()=>matchMedia('(max-width:980px)').matches;
+// the machine panel never scrolls: its content is laid out at natural size, then zoomed down until it fits the panel height
+function fitTech(force){const t=$('tech'),n=$('techin');if(getComputedStyle(t).display==='none')return;const H=t.clientHeight;if(!H)return;
+  if(!force&&Math.abs(n.getBoundingClientRect().height-H)<=2)return;
+  let z=1;n.style.zoom=1;n.style.minHeight='0';
+  for(let i=0;i<6;i++){const h=n.getBoundingClientRect().height;if(h<=H+1&&(z>=1||h>=H-8))break;z=Math.min(1,z*H/h);n.style.zoom=z;}
+  n.style.minHeight=(H/z)+'px';sizeGrid();}
+function setTech(on){$('app').classList.toggle('notech',!on);$('techbtn').textContent=on&&!SMALL()?'📊 ซ่อนแผงเครื่อง':'📊 แผงเครื่อง';if(!SMALL())try{localStorage.setItem('tech',on?'1':'0')}catch(e){} if(on)setTimeout(()=>fitTech(true),30);}
+$('techclose').onclick=()=>setTech(false);
+window.addEventListener('resize',()=>fitTech(true));setInterval(fitTech,2500);
+$('techbtn').onclick=()=>setTech($('app').classList.contains('notech'));
+{let t='1';try{t=localStorage.getItem('tech')||'1'}catch(e){} setTech(t==='1'&&!SMALL());} setTimeout(()=>{if(!SMALL())$('q').focus({preventScroll:true});},300);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('go').click();}});
 let dt=null; $('q').addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(()=>{if(!busy)fetch('/draft',{method:'POST',body:JSON.stringify({q:$('q').value})})},300)});
 $('ta').onchange=()=>fetch('/typeahead',{method:'POST',body:JSON.stringify({on:$('ta').checked})});
 function setThink(on){$('think').checked=on;$('thinkbtn').classList.toggle('on',on);$('thinkbtn').textContent='🧠 คิด: '+(on?'เปิด':'ปิด');try{localStorage.setItem('think',on?'1':'0')}catch(e){}}
 $('thinkbtn').onclick=()=>setThink(!$('think').checked);
+function setPair(on){$('pair').checked=on;$('pairbtn').classList.toggle('on',on);$('pairbtn').textContent='👥 คู่ตรวจ: '+(on?'เปิด':'ปิด');}
+$('pairbtn').onclick=()=>setPair(!$('pair').checked);
 try{setThink(localStorage.getItem('think')==='1')}catch(e){setThink(false)}
 let switching=false, swTarget=null, swT0=0, swTimer=null, swPoll=null, swStage='stop', chatBusy=false;
 function chip(cls,tx){$('chip').className='chip '+cls;$('chiptx').textContent=tx;}
@@ -298,12 +450,13 @@ function swShow(){const b=$('swbox');b.className='';b.style.display='block';$('s
   const SS=swStage==='fallback'?[...STAGES.slice(0,3),STAGE_FB,STAGES[3]]:STAGES; const k=SS.findIndex(x=>x[0]===swStage);
   $('swsteps').innerHTML=SS.map((x,i)=>`<div class="st ${i<k?'done':i===k?'now':''}"><b>${i<k?'✓':i===k?'⏳':'·'}</b>${x[1]}</div>`).join('');
   $('swtm').textContent='ผ่านไป '+fmt((Date.now()-swT0)/1000)+' วินาที · ปกติ 10–40 วิ · ระหว่างนี้ยังถามไม่ได้';}
-function swStart(model,stage,t0){ if(!switching){switching=true;swT0=t0?t0*1000:Date.now();$('out').innerHTML='';}
-  swTarget=model; swStage=stage||swStage; $('msel').disabled=true; $('swcancel').style.display=''; $('stopbtn').style.display='none'; $('ejectbtn').disabled=true; $('loadbtn').disabled=true; setBusy(true); chip('load','กำลังโหลด '+shortName(model)+'…'); $('ph').textContent='กำลังสลับโมเดล บทสนทนาเดิมถูกล้าง';
+let pairRun=false; /* a pair-check run switches models itself: keep the chat on screen */
+function swStart(model,stage,t0){ if(!switching){switching=true;swT0=t0?t0*1000:Date.now();if(!pairRun)clearChat();}
+  swTarget=model; swStage=stage||swStage; $('msel').disabled=true; $('swcancel').style.display=''; $('stopbtn').style.display='none'; $('ejectbtn').disabled=true; $('loadbtn').disabled=true; setBusy(true); chip('load','กำลังโหลด '+shortName(model)+'…'); $('ph').textContent=pairRun?'คู่ตรวจ: กำลังสลับไปอีกโมเดล (คำตอบแรกยังอยู่ด้านบน)':'กำลังสลับโมเดล บทสนทนาเดิมถูกล้าง';
   swShow(); clearInterval(swTimer); swTimer=setInterval(swShow,500);
   clearInterval(swPoll); swPoll=setInterval(swCheck,2000);}
 async function swCheck(){ /* fallback if an SSE event was missed */ try{const d=await (await fetch('/models')).json();
-  if(switching && !d.switching && d.current){swDone(d.current.replace(/\.gguf$/,''),null);} }catch(e){}}
+  if(switching && !d.switching && d.current){swDone(d.current.replace(/\.(gguf|litertlm)$/,''),null);} }catch(e){}}
 function swDone(model,ev){ const was=switching; switching=false; clearInterval(swTimer); clearInterval(swPoll); modelUI(true); setBusy(false); loadModels(); $('swcancel').style.display='none'; $('ejectbtn').disabled=false; $('loadbtn').disabled=false;
   chip('ok','พร้อม · '+shortName(model)); document.title=shortName(model);
   if(!was)return; const b=$('swbox'); b.className='ok'; b.style.display='block';
@@ -319,11 +472,11 @@ function swFail(ev){ switching=false; clearInterval(swTimer); clearInterval(swPo
   else {setBusy(false);chip('ok','พร้อม · '+document.title);}}
 $('swbox').onclick=()=>{if(!switching)$('swbox').style.display='none'};
 function tnote(f){const m=(window.MODELS||[]).find(x=>x.file===f),e=$('tnote');if(!e)return;
-  e.textContent=m&&m.file.startsWith('dense/')?'llama.cpp':(!m||m.tuned?'':'ยังไม่จูน');
+  e.textContent=m&&m.file.startsWith('dense/')?'llama.cpp':m&&m.file.startsWith('litert/')?'LiteRT · GPU':(!m||m.tuned?'':'ยังไม่จูน');
   e.title=m&&m.tuned?'ใช้ไฟล์จัดเรียง expert 2 SSD + ข้าม expert ลำดับท้าย + ตัดคำศัพท์ + อ่าน Q2_K สำหรับ expert ลำดับท้าย':'การเร่งต้องสร้างไฟล์เฉพาะของแต่ละโมเดล โมเดลนี้ยังไม่มี';}
-const SHORT=[[/^uncensored\//,''],[/^dense\//,''],[/^gemma-4-(E2B|E4B|12b)-it-/i,(m,x)=>'Gemma 4 '+x.toUpperCase()+' '],[/\.gguf$/,''],[/^Qwen3\.8-35B-A3B-Distill-(i1-)?/,'Qwen3.8 '],[/^Qwen3\.6-35B-A3B-uncensored-heretic-/,'Qwen3.6 heretic '],
-  [/^Huihui-Qwen3\.6-35B-A3B-abliterated-/,'Qwen3.6 abliterated '],[/^Qwen3\.6-35B-A3B-UD-/,'Qwen3.6 '],[/^Qwen3-30B-A3B-/,'Qwen3 30B '],[/^Kimi-Linear-48B-A3B-Instruct-/,'Kimi 48B '],
-  [/^Ling-mini-2\.0-/,'Ling mini '],[/^gemma-4-26B-A4B-it-(UD-)?/,'Gemma 4 26B '],[/^gpt-oss-20b-/,'gpt-oss 20B '],[/^DeepSeek-V4-Pro-Qwen3\.5-9B-UNCENSORED-heretic\.i1-/,'DeepSeek-Qwen 9B heretic ']];
+const SHORT=[[/^dense\//,''],[/^gemma-4-(E2B|E4B|12b)-it-/i,(m,x)=>'Gemma 4 '+x.toUpperCase()+' '],[/\.(gguf|litertlm)$/,''],[/^litert\/qwen4-35b-a3b(-q\d)?$/i,(m,q)=>'Qwen4 LiteRT '+(q?q.slice(1).toUpperCase():'Q4')],[/^Qwen3\.8-35B-A3B-Distill-(i1-)?/,'Qwen3.8 '],
+  [/^Qwen3\.6-35B-A3B-UD-/,'Qwen3.6 '],[/^Qwen3-30B-A3B-/,'Qwen3 30B '],[/^Kimi-Linear-48B-A3B-Instruct-/,'Kimi 48B '],
+  [/^Ling-mini-2\.0-/,'Ling mini '],[/^gemma-4-26B-A4B-it-(UD-)?/,'Gemma 4 26B '],[/^gpt-oss-20b-/,'gpt-oss 20B '],[/^Inkling-2-Mini-(UD-)?/,'Inkling 2 Mini '],];
 function shortName(f){let n=f;for(const[r,t]of SHORT)n=n.replace(r,t);return n.replace(/_/g,'_').trim();}
 function family(f){const n=shortName(f);return n.slice(0,n.lastIndexOf(' '))||n;}
 function qRanks(models){ /* same family, several files: bigger file = less compressed = smarter -> rank 1 */
@@ -331,12 +484,12 @@ function qRanks(models){ /* same family, several files: bigger file = less compr
   for(const k in fam){const L=fam[k];if(L.length<2){L[0].qr=null;continue;}L.sort((a,b)=>b.gb-a.gb).forEach((m,i)=>{m.qr=i+1;m.qn=L.length;});}}
 function optText(m){return shortName(m.file)+(m.qr?'  ·  ฉลาด '+m.qr+'/'+m.qn:'')+'  ·  '+(m.tps?fmt(m.tps,1)+' tok/s':'— tok/s');}
 async function loadModels(){try{const r=await fetch('/models');const d=await r.json();const sel=$('msel');sel.innerHTML='';qRanks(d.models);
-  const groups=[['ปกติ',d.models.filter(m=>!m.file.startsWith('uncensored/')&&!m.file.startsWith('dense/'))],['dense · llama.cpp (GPU ทั้งก้อนในแรม)',d.models.filter(m=>m.file.startsWith('dense/'))],['uncensored',d.models.filter(m=>m.file.startsWith('uncensored/'))]];
+  const groups=[['ปกติ',d.models.filter(m=>!m.file.startsWith('dense/')&&!m.file.startsWith('litert/'))],['LiteRT-LM (GPU)',d.models.filter(m=>m.file.startsWith('litert/'))],['dense · llama.cpp (GPU ทั้งก้อนในแรม)',d.models.filter(m=>m.file.startsWith('dense/'))]];
   for(const[g,list]of groups){ if(!list.length)continue; const og=document.createElement('optgroup');og.label=g;
     const best={};for(const m of list){const f=family(m.file);best[f]=Math.max(best[f]||0,m.tps||0);}
     list.sort((a,b)=>{const fa=family(a.file),fb=family(b.file);return fa===fb?(a.qr||0)-(b.qr||0):(best[fb]-best[fa])||fa.localeCompare(fb);});
     for(const m of list){const o=document.createElement('option');o.value=m.file;o.textContent=optText(m);
-      o.title=m.file+' · '+m.gb+' GB · '+(m.tps?(m.tps_src==='live'?'ดีที่สุดจากหน้าไลฟ์':'วัดจาก bench รอบ 14')+(m.tps_last?' · ล่าสุด '+m.tps_last:''):'ยังไม่ได้วัด')+(m.file.startsWith('dense/')?' · รันด้วย llama-server':(m.tuned?' · จูนแล้ว':' · ยังไม่จูน'));og.appendChild(o);}
+      o.title=m.file+' · '+m.gb+' GB · '+(m.tps?(m.tps_src==='live'?'ดีที่สุดจากหน้าไลฟ์':'วัดจาก bench รอบ 14')+(m.tps_last?' · ล่าสุด '+m.tps_last:''):'ยังไม่ได้วัด')+(m.file.startsWith('dense/')?' · รันด้วย llama-server':m.file.startsWith('litert/')?' · รันด้วย LiteRT-LM บน GPU':(m.tuned?' · จูนแล้ว':' · ยังไม่จูน'));og.appendChild(o);}
     sel.appendChild(og);}
   window.MODELS=d.models; tnote(d.current);
   if(d.current)sel.value=d.current; sel.disabled=!!d.switching; fitSel();}catch(e){}}
@@ -345,8 +498,8 @@ function fitSel(){const sel=$('msel'),o=sel.options[sel.selectedIndex];if(!o)ret
 $('msel').onchange=async()=>{fitSel();const f=$('msel').value;const r=await fetch('/model',{method:'POST',body:JSON.stringify({file:f})});
   const d=await r.json().catch(()=>({}));
   if(!r.ok){$('ph').textContent='สลับโมเดลไม่ได้: '+(d.msg||r.status);chip('bad','สลับไม่ได้: '+(d.msg||r.status));loadModels();return;}
-  if(d.same){chip('ok','พร้อม · '+f.replace(/\.gguf$/,''));return;}
-  swStart(f.replace(/\.gguf$/,''),'stop');};
+  if(d.same){chip('ok','พร้อม · '+f.replace(/\.(gguf|litertlm)$/,''));return;}
+  swStart(f.replace(/\.(gguf|litertlm)$/,''),'stop');};
 function onSwitching(ev){swStart(ev.model,ev.stage,ev.t0);}
 $('stopbtn').onclick=async()=>{$('stopbtn').disabled=true;$('ph').textContent='กำลังหยุด…';await fetch('/stop',{method:'POST'}).catch(()=>{});setTimeout(()=>$('stopbtn').disabled=false,800);};
 $('ejectbtn').onclick=async()=>{if(busy&&!confirmEject())return; $('ejectbtn').disabled=true; chip('load','กำลังปลดโมเดล…');
@@ -357,11 +510,27 @@ function onEjected(ev){ tnote(""); switching=false; modelUI(false); setBusy(true
 $('loadbtn').onclick=async()=>{const f=$('msel').value; $('loadbtn').disabled=true;
   const r=await fetch('/model',{method:'POST',body:JSON.stringify({file:f})}); const d=await r.json().catch(()=>({}));
   if(!r.ok){chip('bad','โหลดไม่ได้: '+(d.msg||r.status));$('loadbtn').disabled=false;return;}
-  if(d.same){modelUI(true);setBusy(false);chip('ok','พร้อม · '+f.replace(/\.gguf$/,''));return;}
-  swStart(f.replace(/\.gguf$/,''),'stop');};
+  if(d.same){modelUI(true);setBusy(false);chip('ok','พร้อม · '+f.replace(/\.(gguf|litertlm)$/,''));return;}
+  swStart(f.replace(/\.(gguf|litertlm)$/,''),'stop');};
 $('swcancel').onclick=async(e)=>{e.stopPropagation(); $('swcancel').disabled=true; $('swtm').textContent='กำลังยกเลิก…';
   await fetch('/cancel',{method:'POST'}).catch(()=>{}); setTimeout(()=>$('swcancel').disabled=false,1500);};
-$('reset').onclick=async()=>{await fetch('/reset',{method:'POST'});$('out').innerHTML='';};
+// ---- memory panel (viz/memory.py): notebook + summary of older turns
+async function memPost(o){return fetch('/memory',{method:'POST',body:JSON.stringify(o)}).catch(()=>null);}
+async function memLoad(){let d;try{d=await (await fetch('/memory')).json();}catch(e){return;}
+  $('m_sum').checked=d.summarize;$('m_use').checked=d.use;$('m_auto').checked=d.auto;$('m_fix').checked=d.fixleak!==false;
+  $('m_sumtx').textContent=d.summary?('สรุปที่ใช้อยู่ในแชทนี้: '+d.summary):('แชทนี้ยังไม่ถูกย่อ · จำได้ '+d.turns+' รอบล่าสุด');
+  const L=$('m_list');L.innerHTML='';if(!d.notes.length){L.innerHTML='<div><span class="ms">สมุดยังว่าง</span></div>';}
+  d.notes.slice().reverse().forEach(n=>{const r=document.createElement('div'),t=document.createElement('span'),i=document.createElement('i'),b=document.createElement('button');
+    t.textContent=n.text;i.textContent=(n.src==='auto'?'โมเดลจด':'ผู้ใช้')+' · '+n.ts.slice(5);b.textContent='✕';b.title='ลบข้อนี้';b.onclick=async()=>{await memPost({op:'del',id:n.id});memLoad();};r.append(t,i,b);L.appendChild(r);});
+  $('membtn').textContent='🧠 ความจำ'+(d.notes.length?' ('+d.notes.length+')':'');}
+$('membtn').onclick=()=>{const p=$('mempanel');p.style.display=p.style.display==='none'?'flex':'none';memLoad();};
+$('memclose').onclick=()=>$('mempanel').style.display='none';
+['sum','use','auto','fix'].forEach(k=>$('m_'+k).onchange=()=>memPost({op:'set',key:{sum:'summarize',use:'use',auto:'auto',fix:'fixleak'}[k],on:$('m_'+k).checked}));
+$('m_add').onclick=async()=>{const t=$('m_new').value.trim();if(!t)return;const r=await memPost({op:'add',text:t});if(r&&r.ok)$('m_new').value='';else $('m_new').placeholder='มีข้อนี้อยู่แล้ว หรือสั้นเกินไป';memLoad();};
+$('m_new').addEventListener('keydown',e=>{if(e.key==='Enter')$('m_add').click();});
+$('m_ext').onclick=async()=>{const r=await memPost({op:'extract'});if(!r||!r.ok)$('ph').textContent='ยังจดไม่ได้ตอนนี้ (กำลังตอบอยู่ หรือยังไม่มีบทสนทนา)';};
+memLoad();
+$('reset').onclick=async()=>{await fetch('/reset',{method:'POST'});clearChat();};
 $('clear').onclick=()=>{hist.fill(0);cur.fill(0);draw();};
 
 const es=new EventSource('/events');
@@ -369,11 +538,15 @@ es.onopen=()=>{loadModels();if(switching)swCheck();};
 es.onerror=()=>chip('bad','หลุดการเชื่อมต่อ — server ยังรันอยู่ไหม?');
 es.onmessage=m=>{const ev=JSON.parse(m.data);
   switch(ev.t){case 'info':onInfo(ev);break;case 'm':onM(ev);break;case 'x':onX(ev);break;case 'xb':ev.evs.forEach(onX);break;case 'y':onY(ev);break;case 'k':onK(ev);break;
-  case 'sys':onSys(ev);break;case 'tok':onTok(ev);break;case 'phase':onPhase(ev);break;
-  case 'ready':$('msel').title=ev.extra||'';modelUI(true);if(ev.quiet){switching=false;setBusy(false);loadModels();document.title=shortName(ev.model);}else swDone(ev.model,ev);break;
+  case 'sys':onSys(ev);break;case 'resume':onResume(ev);break;case 'tok':onTok(ev);break;case 'phase':onPhase(ev);break;
+  case 'ready':$('msel').title=ev.extra||'';modelUI(true);if(ev.quiet||ev.busy){switching=false;setBusy(!!ev.busy);loadModels();document.title=shortName(ev.model);}else swDone(ev.model,ev);break;
   case 'switch_fail':swFail(ev);break;
+  case 'pair':{pairRun=false;const d=document.createElement('div');d.className='phase';d.style.cssText='font-weight:600;color:#137333';d.textContent=(ev.pick?'✅ ':'⚠️ ')+'คู่ตรวจ: '+ev.msg+' ('+ev.secs+' วินาที)';$('out').appendChild(d);$('out').scrollTop=1e9;}break;
   case 'ejected':onEjected(ev);break;
-  case 'switching':onSwitching(ev);break;case 'reset':$('ph').textContent='ล้างบทสนทนาแล้ว';break;
+  case 'memory':memLoad();break;
+  case 'fix':if(ansSpan){ansSpan._raw=ev.text;mdDraw(true);$('ph').textContent='แปลคำภาษาอื่นที่หลุดเป็นไทยแล้ว';}break;
+  case 'membusy':setBusy(ev.on);$('ph').textContent=ev.on?'กำลังย่อและจดความจำ…':(ev.ok?'จดความจำแล้ว':'ไม่มีอะไรใหม่ให้จด');if(!ev.on)memLoad();break;
+  case 'switching':onSwitching(ev);break;case 'reset':if(!pairRun)$('ph').textContent='ล้างบทสนทนาแล้ว';break;
   case 'warn':$('warn').textContent=ev.msg;break;
   case 'draft':if(!busy)$('ph').textContent=ev.committed?`อ่านล่วงหน้าแล้ว ${ev.committed} token`:(ev.note||'');break;
   case 'dense':$('densepct').textContent=fmt(ev.pct,1)+'%';$('densenote').textContent=ev.warmed_mb>0?`เพิ่งอุ่นคืน ${fmt(ev.warmed_mb)} MB`:'ตรวจทุก 10 วิ ตอนว่าง';break;}};

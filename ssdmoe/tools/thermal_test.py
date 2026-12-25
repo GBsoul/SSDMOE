@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ทดสอบความร้อนต่อเนื่อง: ให้หน้าไลฟ์ (:8765) ตอบยาวไม่หยุด N นาที + เก็บอุณหภูมิ/ไฟ/พัดลม/ความถี่ P-core จาก macmon
+"""ทดสอบความร้อนต่อเนื่อง: ให้หน้าไลฟ์ (:8767) ตอบยาวไม่หยุด N นาที + เก็บอุณหภูมิ/ไฟ/พัดลม/ความถี่ P-core จาก macmon
 แล้วเขียนรายงาน HTML (tests/thermal/thermal_<เวลา>.html) ว่า tok/s ตกลงเมื่อร้อนไหม (throttle)
 
   python3 -I tools/thermal_test.py [นาที=10]
@@ -7,7 +7,7 @@
 """
 import json, os, signal, subprocess, sys, threading, time, urllib.request
 
-URL = "http://127.0.0.1:8765"
+URL = "http://127.0.0.1:8767"
 HERE = os.path.dirname(os.path.abspath(__file__))
 SSD = os.path.dirname(HERE)
 OUT = os.path.join(SSD, "tests", "thermal")
@@ -35,7 +35,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     try: d = get("/models")
     except OSError:
-        print("✗ หน้าไลฟ์ไม่ได้รัน (http://127.0.0.1:8765) — เปิดก่อนแล้วลองใหม่"); return 1
+        print("✗ หน้าไลฟ์ไม่ได้รัน (http://127.0.0.1:8767) — เปิดก่อนแล้วลองใหม่"); return 1
     if not d.get("current"):
         print("ไม่มีโมเดลในแรม → โหลด", DEFAULT_MODEL); post("/model", {"file": DEFAULT_MODEL})
         for _ in range(120):

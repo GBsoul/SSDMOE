@@ -1,6 +1,6 @@
 """measure Enter->first-token wait with and without type-ahead prefill (viz server must be running)"""
 import json, sys, threading, time, urllib.request
-B = "http://127.0.0.1:8765"
+B = "http://127.0.0.1:8767"
 ev = []; lock = threading.Lock()
 def listen():
     for raw in urllib.request.urlopen(B + "/events", timeout=3600):

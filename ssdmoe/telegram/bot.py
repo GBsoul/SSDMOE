@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Telegram bot -> ssdmoe live page (viz/server.py on :8765). Long-polls Telegram, forwards each text message to POST /ask,
+"""Telegram bot -> ssdmoe live page (viz/server.py on :8767). Long-polls Telegram, forwards each text message to POST /ask,
 streams the answer from /events and edits a Telegram message every ~1.5 s until done (long answers continue in new messages).
 stdlib only. Config: ~/.config/ssdmoe-telegram.json {"token", "allowed": [chat ids], "pair": "<6-digit code>"} (chmod 600)
 (created on first run with TELEGRAM_BOT_TOKEN). Env TELEGRAM_BOT_TOKEN / TELEGRAM_ALLOWED still override.
@@ -27,7 +27,7 @@ def save_cfg(c):
 
 
 C = load_cfg(); TOKEN = C.get("token", "")
-LIVE = sys.argv[sys.argv.index("--live") + 1] if "--live" in sys.argv else "http://127.0.0.1:8765"
+LIVE = sys.argv[sys.argv.index("--live") + 1] if "--live" in sys.argv else "http://127.0.0.1:8767"
 API = "https://api.telegram.org/bot%s/" % TOKEN
 if not TOKEN: sys.exit("ยังไม่มี token: รันด้วย TELEGRAM_BOT_TOKEN=<token> python3 -I telegram/bot.py (ดู telegram/README.md)")
 

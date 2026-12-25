@@ -16,3 +16,8 @@ ssdmoe/viz/speeds.json
 *.keep
 *.head
 *.part
+ssdmoe/viz/live.viz
+ssdmoe/viz/keep_cache/
+ssdmoe/viz/memory.json
+ssdmoe/viz/pending-*
+ssdmoe/viz/speeds*.json

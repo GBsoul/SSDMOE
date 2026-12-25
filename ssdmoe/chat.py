@@ -107,13 +107,15 @@ class Tokenizer:
     def __init__(self, path):
         global LETTER_CATS
         v = read_vocab(path)
-        LETTER_CATS = ("L", "M") if v.get("tokenizer.ggml.pre") == "qwen35" else ("L",)
+        LETTER_CATS = ("L", "M") if v.get("tokenizer.ggml.pre") in ("qwen35", "qwen4") else ("L",)
         self.tokens = v["tokenizer.ggml.tokens"]
         types = v["tokenizer.ggml.token_type"]
         self.id = {t: i for i, t in enumerate(self.tokens)}
         self.gemma = v.get("tokenizer.ggml.model") == "gemma4"
         self.oss = v.get("tokenizer.ggml.pre") == "gpt-4o"  # gpt-oss: o200k byte-level BPE + harmony template
         self.ling = v.get("tokenizer.ggml.pre") == "bailingmoe2"  # Ling/Ring 2.0: <role>..</role> template
+        self.ink = v.get("tokenizer.ggml.pre") == "inkling2"  # Inkling 2: o200k split, whole-piece lookup first (ignore_merges), <|message_*|> template
+        self.q4 = v.get("tokenizer.ggml.pre") == "qwen4"  # Qwen4: qwen35 split + whole-piece lookup first (ignore_merges), "Reasoning effort" system line
         self.kimi = v.get("tokenizer.ggml.pre") == "kimi-k2"  # Kimi: tiktoken-style split with Han runs, <|im_user|> template  # SPM-style BPE: spaces -> ▁, raw UTF-8, <0xXX> byte fallback
         def split_merge(m):
             k = m.find(" ", 1); return (m[:k], m[k + 1:])
@@ -168,8 +170,10 @@ class Tokenizer:
                 else: ids += self._bpe(run)
             return ids
         ids = []
-        for piece in (pretokenize_o200k(text, k2=self.kimi) if (self.oss or self.kimi) else pretokenize(text)):
-            ids += self._bpe("".join(self.b2u[b] for b in piece.encode("utf-8")))
+        for piece in (pretokenize_o200k(text, k2=self.kimi) if (self.oss or self.kimi or self.ink) else pretokenize(text)):
+            w = "".join(self.b2u[b] for b in piece.encode("utf-8"))
+            if (self.ink or self.q4) and w in self.id: ids.append(self.id[w]); continue  # llama.cpp ignore_merges
+            ids += self._bpe(w)
         return ids
 
     def token_bytes(self, i):
@@ -182,6 +186,7 @@ class Tokenizer:
 
     # ---- chat template (Qwen3 ChatML / Gemma 4)
     def eos_ids(self):
+        if self.ink: return sorted({self.id["<|content_model_end_sampling|>"], self.id["<|endoftext|>"]})
         if self.kimi: return sorted({self.eos, self.id["<|im_end|>"]})
         if self.ling: return sorted({self.eos, self.id["<|role_end|>"], self.id.get("<|endoftext|>", self.eos)})
         if self.oss: return [self.id["<|return|>"], self.id["<|call|>"]]
@@ -193,6 +198,13 @@ class Tokenizer:
 
     def turn_text(self, user, think, first, system=None):
         """one user turn + the start of the model's answer; the previous answer's end token is closed here"""
+        if self.ink:  # effort 0 = no thinking; the answer header is forced when thinking is off
+            s = ""
+            if first:
+                if system: s += "<|message_system|><|content_text|>" + system + "<|end_message|>"
+                s += "<|message_system|><|content_text|>Thinking effort level: " + ("0.9" if think else "0") + "<|end_message|>"
+            else: s += "<|content_model_end_sampling|>"
+            return s + "<|message_user|><|content_text|>" + user + "<|end_message|>" + ("" if think else "<|message_model|><|content_text|>")
         if self.kimi:
             s = ("<|im_system|>system<|im_middle|>" + system + "<|im_end|>" if (first and system) else "") if first else "<|im_end|>"
             return s + "<|im_user|>user<|im_middle|>" + user + "<|im_end|><|im_assistant|>assistant<|im_middle|>"
@@ -215,6 +227,13 @@ class Tokenizer:
                 if think or system: s += "<|turn>system\n" + ("<|think|>\n" if think else "") + (system or "") + "<turn|>\n"
             else: s += "<turn|>\n"
             return s + "<|turn>user\n" + user + "<turn|>\n<|turn>model\n" + ("" if think else "<|channel>thought\n<channel|>")
+        if self.q4:  # the template always opens with the effort line; <think> is opened (and closed when thinking is off) by the template
+            s = ""
+            if first:
+                s += "<|im_start|>system\nReasoning effort is set to " + ("high" if think else "off") + ".<|im_end|>\n"
+                if system: s += "<|im_start|>system\n" + system + "<|im_end|>\n"
+            else: s += "<|im_end|>\n"
+            return s + "<|im_start|>user\n" + user + "<|im_end|>\n<|im_start|>assistant\n<think>" + ("" if think else "</think>")
         s = ""
         if first and system: s += "<|im_start|>system\n" + system + "<|im_end|>\n"
         s += ("" if first else "<|im_end|>\n") + "<|im_start|>user\n" + user + "<|im_end|>\n<|im_start|>assistant\n"
@@ -309,6 +328,13 @@ class ReplyFilter:
             piece = self.dec.decode(tok.token_bytes(t))
             if self.hdr: self.chan += piece; return []
             return [(piece, self.think, None)]
+        if tok.ink and t in tok.special_ids:  # <|content_thinking|> opens reasoning, <|content_text|> the answer; other control tokens hidden
+            name = tok.tokens[t]
+            if name == "<|content_thinking|>": self.think = True; return []
+            if name == "<|content_text|>":
+                if self.think: self.think = False; return [("", False, "end_think")]
+                return []
+            return []
         piece = self.dec.decode(tok.token_bytes(t))
         if tok.gemma and t in tok.special_ids and piece != tok.think_end: return []
         if tok.think_end in piece: self.think = False; return [("", False, "end_think")]
@@ -334,7 +360,7 @@ class Engine:
             msg = "engine exited (rc=%s)" % rc
             try:
                 tail = open(self.guard_log, encoding="utf-8").read().strip().splitlines()[-1:]
-                if tail and rc == -9: msg += "\nguard: " + tail[0]
+                if tail and rc == -9 and abs(time.time() - os.path.getmtime(self.guard_log)) < 30: msg += "\nguard: " + tail[0]
             except OSError:
                 pass
             raise SystemExit(msg)
@@ -349,7 +375,16 @@ class Engine:
             l = self._read()
             if l.startswith("S "): sys.stderr.write("  [" + l[2:] + "]\n")
             elif l == "OK": return True
-            elif l.startswith("E "): print("\n[stopped: %s]" % l[2:]); return False
+            elif l.startswith("E "): self.last_err = l[2:]; print("\n[stopped: %s]" % l[2:]); return False   # 12-24: reason kept for the page
+
+    def image(self, path):
+        """engine v44+: append the image embeddings of an .imb file (tools/vision/imgembd) -> tokens used, or None"""
+        self.cmd("I " + path)
+        while True:
+            l = self._read()
+            if l.startswith("S "): sys.stderr.write("  [" + l[2:] + "]\n")
+            elif l.startswith("OK"): return int(l.split()[1])
+            elif l.startswith("E "): sys.stderr.write("[image: %s]\n" % l[2:]); return None
 
     def state(self, cmd, path):
         """W/O path -> (n_past, MB, secs); raises RuntimeError with the engine's reason"""
@@ -357,6 +392,15 @@ class Engine:
         l = self._read()
         if l.startswith("E "): raise RuntimeError(l[2:])
         _, n, mb, secs = l.split(); return int(n), float(mb), float(secs)
+
+    def vocab(self, on):
+        """2026-12-05 (engine v41+): Thai-only token filter on/off; send before prefill. Older engines ignore it."""
+        self.cmd("V %d" % (1 if on else 0)); return self._read() == "OK"
+
+    def load(self, letter, path):
+        """engine v42+: J = join classes, A = allowed ids while the filter is off ("-" clears)"""
+        self.cmd("%s %s" % (letter, path)); l = self._read()
+        if l != "OK": raise RuntimeError(l)
 
     def generate(self, n, temp, top_k, top_p, eos):
         self.cmd("G %d %g %d %g %s" % (n, temp, top_k, top_p, ",".join(map(str, eos))))

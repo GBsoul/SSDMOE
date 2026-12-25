@@ -10,7 +10,7 @@ if ! xcode-select -p >/dev/null 2>&1; then
 fi
 
 echo "🔨 build engine..."
-( cd ssdmoe && clang -O3 -mcpu=native -Wall -Wno-unused-function -o ssdmoe ssdmoe.c )
+( cd ssdmoe && clang -O3 -mcpu=native -x objective-c -fobjc-arc -fblocks -Wall -Wno-unused-function -framework Metal -framework Foundation -o ssdmoe ssdmoe.c )
 echo "✅ build สำเร็จ: ssdmoe/ssdmoe"
 
 mkdir -p models
@@ -33,4 +33,4 @@ else
   fi
 fi
 echo
-echo "🎉 พร้อมใช้: ./start.sh   (เปิดหน้าแชท http://127.0.0.1:8765)"
+echo "🎉 พร้อมใช้: ./start.sh   (เปิดหน้าแชท http://127.0.0.1:8767)"
