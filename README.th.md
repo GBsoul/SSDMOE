@@ -55,16 +55,7 @@ SSDMOE คือโปรแกรมรันโมเดลภาษา (LLM) 
 ### 2.1 เปิด Terminal
 กด `⌘ Cmd + Space` → พิมพ์ **Terminal** → Enter
 
-### 2.2 ล็อกอิน GitHub (เฉพาะตอน repo เป็น private)
-repo นี้เป็น private — ต้อง **กดรับคำเชิญ** ในอีเมลจาก GitHub ก่อน แล้วล็อกอินในเครื่อง:
-```sh
-brew install gh          # ถ้ายังไม่มี Homebrew ดู https://brew.sh
-gh auth login            # เลือก GitHub.com → HTTPS → Login with a web browser
-```
-ทำตามที่จอบอก: จดรหัส 8 ตัว → กด Enter → ใส่รหัสในเว็บ → กด Authorize → จอขึ้น `✓ Logged in as ...`
-> ⚠️ ถ้า `git clone` ถาม Password **ห้ามใส่รหัสผ่าน GitHub** (ใช้ไม่ได้) ให้ทำขั้นนี้แทน
-
-### 2.3 ดาวน์โหลดโปรแกรม
+### 2.2 ดาวน์โหลดโปรแกรม
 ```sh
 cd ~
 git clone https://github.com/GBsoul/SSDMOE.git
@@ -72,7 +63,7 @@ cd SSDMOE
 ```
 โปรแกรมจะอยู่ที่โฟลเดอร์ `~/SSDMOE` (ในโฟลเดอร์บ้านของคุณ)
 
-### 2.4 รันตัวติดตั้ง
+### 2.3 รันตัวติดตั้ง
 ```sh
 ./install.sh
 ```
