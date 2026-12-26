@@ -65,6 +65,24 @@ Our own test set, written in Thai: everyday tasks, reasoning and Python. It is g
 
 All of these models, including the one we use, were made by other developers. SSDMOE runs them. The top scores are too close to rank: repeat runs of our chosen model gave 45 to 47. A leading cloud model scored 51 on the same set.
 
+## Side by side with llama.cpp
+
+The same model files and the same coding request on the same Mac, 26 December 2026. Numbers are tokens per second: the median of three rounds when idle, and the average of two rounds with another app holding 4 GB of memory.
+
+*Tested on a Mac mini M2 Pro with 16 GB of RAM*
+
+| Setup | 36 GB model, idle | 17.7 GB model, idle | 36 GB model, 4 GB in use | 17.7 GB model, 4 GB in use |
+|---|---|---|---|---|
+| llama.cpp, the fastest setting we found | 5.7 | 14.5 | 3.0 | 6.8 |
+| SSDMOE, every expert used, one SSD | 7.3 | 14.4 | not measured | 11.6 |
+| SSDMOE, lowest-ranked experts skipped, one SSD | not measured | 18.4 | not measured | 16.2 |
+| SSDMOE, every expert used, two SSDs | 16.5 | not measured | 10.9 | not measured |
+| SSDMOE, fully tuned, two SSDs | 18.4 | 23.8 | 16.6 | not measured |
+
+With every expert used and one SSD, the two engines are equal on the smaller model. The larger lead comes from reading two SSDs and from skipping the lowest-ranked experts when they are not in memory, which can cost some accuracy. The first word of the 36 GB model came after about 4 seconds when fully tuned, against 20 for llama.cpp. For the 17.7 GB model we used llama.cpp 0.8.0 on the CPU, because its default GPU setting pushed this Mac into heavy swapping. The 36 GB model needed a development build of llama.cpp, tested on the CPU only.
+
+Download all 36 runs: [llama-compare.json](llama-compare.json)
+
 ## What our tuning added to speed
 
 The same 36 GB model on the same Mac, writing 200 tokens on an idle machine, 4 December 2026.

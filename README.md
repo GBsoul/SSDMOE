@@ -18,7 +18,17 @@ Mac mini M2 Pro, 16 GB memory.
 | Qwen3.8 35B Q3_K_M (17.7 GB) | Fully tuned, two SSDs read in parallel, idle machine (Nov 2026) | about 29 tokens/s |
 | Qwen4 35B TH Q4_K_M (36 GB) | Tuned, two SSDs read in parallel, idle machine (Dec 2026) | about 23 tokens/s |
 
-Speed depends on the SSD, free memory and what else is running. A side-by-side comparison with llama.cpp on the same machine has not been published yet.
+Speed depends on the SSD, free memory and what else is running, and on the length of the answer. That is why the table above and the test below differ.
+
+Side by side with llama.cpp on the same Mac (26 Dec 2026, idle, median of 3 rounds, tokens/s):
+
+| Setup | 36 GB model | 17.7 GB model |
+|---|---|---|
+| llama.cpp, the fastest setting we found | 5.7 | 14.5 |
+| SSDMOE, every expert used, one SSD | 7.3 | 14.4 |
+| SSDMOE, fully tuned, two SSDs | 18.4 | 23.8 |
+
+The tuned settings skip the lowest-ranked experts when they are not in memory, which can cost some accuracy. Method, limits and all 36 runs: [test results](docs/TEST_RESULTS.md).
 
 ## What the tests show
 
@@ -77,7 +87,7 @@ To read from two SSDs, create a second copy of the experts with `ssdmoe/tools/ma
 
 ## What comes next
 
-- A published comparison with llama.cpp on the same Mac
+- The same llama.cpp comparison on other Macs
 - Installation tests on more Mac models
 - An English chat page
 - A small Thai model tuned to run well on SSDMOE
