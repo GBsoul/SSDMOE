@@ -6,6 +6,8 @@
 
 SSDMOE is a language-model engine for Apple Silicon, written from scratch in C. It runs Mixture-of-Experts (MoE) models of roughly 10 to 36 GB on Macs with 8 to 16 GB of memory. The model stays on the SSD, and only the parts needed for the next word are loaded into memory. Everything runs locally, and no data leaves the machine.
 
+**Current version: v51** (25 December 2026) · [Version history](CHANGELOG.md) · [Test results](docs/TEST_RESULTS.md)
+
 ## Measured speed
 
 Mac mini M2 Pro, 16 GB memory.
@@ -17,6 +19,29 @@ Mac mini M2 Pro, 16 GB memory.
 | Qwen4 35B TH Q4_K_M (36 GB) | Tuned, two SSDs read in parallel, idle machine (Dec 2026) | about 23 tokens/s |
 
 Speed depends on the SSD, free memory and what else is running. A side-by-side comparison with llama.cpp on the same machine has not been published yet.
+
+## What the tests show
+
+All on one Mac mini M2 Pro with 16 GB of memory. The [test results](docs/TEST_RESULTS.md) page has the method, limits and raw answers.
+
+- **Clean Thai:** the original Qwen4 mixed Chinese into 6 of 16 Thai answers. With our filter it was 0 of 16, although some junk Latin words remained.
+- **Answer quality:** the Thai-tuned model we use, made by another developer, scored 47 of 51 on our own test. Repeat runs gave 45 to 47.
+- **Tuning:** the same 36 GB model went from 13.9 to 23.5 tokens per second.
+- **Reading:** v51 read a 5,693-token document in 80 seconds instead of 131.
+
+## How it got here
+
+| Version | Date (2026) | Main step |
+|---|---|---|
+| v1 - v5 | 31 Oct - 1 Nov | First engine that reads experts from the SSD, on an 8 GB Mac |
+| v18 | 7 Nov | Cache that shrinks and grows with free memory |
+| v21 - v24 | 11 - 12 Nov | Tuned for a 16 GB M2 Pro |
+| v28 - v32 | 28 - 29 Nov | Reads from two SSDs at once |
+| v33 - v35 | 4 Dec | Runs a 36 GB model on a 16 GB Mac |
+| v41 - v45 | 5 - 10 Dec | Clean Thai answers |
+| v50 - v51 | 25 Dec | Answers are not cut short, and survive a crash |
+
+The [changelog](CHANGELOG.md) gives the problem, change and measured result for each step, including ideas that did not work.
 
 ## Install
 
@@ -49,6 +74,13 @@ To read from two SSDs, create a second copy of the experts with `ssdmoe/tools/ma
 - Tested on M2 and M2 Pro only. It compiles for M1, but has not been run on one.
 - The chat page is in Thai.
 - MoE models only. Dense models can be run through `llama-server` from the same page.
+
+## What comes next
+
+- A published comparison with llama.cpp on the same Mac
+- Installation tests on more Mac models
+- An English chat page
+- A small Thai model tuned to run well on SSDMOE
 
 ## License
 
