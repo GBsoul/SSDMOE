@@ -201,8 +201,8 @@ git pull
 ## 8. แก้ปัญหาที่พบบ่อย
 | อาการ | วิธีแก้ |
 |---|---|
-| `git clone` ถาม Username/Password | ยังไม่ได้ล็อกอิน → ทำข้อ 2.2 (`gh auth login`) และเช็กว่ากดรับคำเชิญแล้ว |
-| `repository not found` | ยังไม่ได้รับคำเชิญ หรือล็อกอินคนละบัญชี |
+| `git clone` ถาม Username/Password | พิมพ์ที่อยู่ผิด repo นี้เปิดสาธารณะ ไม่ต้องล็อกอิน ก็อปคำสั่งจากข้อ 2.2 ใหม่ |
+| `repository not found` | ที่อยู่ผิด ต้องเป็น `https://github.com/GBsoul/SSDMOE.git` |
 | `permission denied: ./install.sh` | รัน `chmod +x install.sh start.sh` แล้วลองใหม่ |
 | `xcrun: error` / ไม่มี clang | `xcode-select --install` แล้วรัน `./install.sh` ใหม่ |
 | `ไม่มีโมเดลในโฟลเดอร์ models/` | วางไฟล์ `.gguf` ใน `~/SSDMOE/models/` (ข้อ 3) |
